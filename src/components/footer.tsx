@@ -1,9 +1,6 @@
 "use client";
 
-import React from "react";
-const Link = React.lazy(() =>
-  import("next-view-transitions").then((module) => ({ default: module.Link }))
-);
+import { Link } from "next-view-transitions";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { SiteLogo } from "@/components/site-logo";

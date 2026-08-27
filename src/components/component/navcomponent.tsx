@@ -1,11 +1,9 @@
 "use client";
 
 import React from "react";
+import { Link } from "next-view-transitions";
 import { Button } from "@/components/ui/button";
 import { SheetTrigger, SheetContent, Sheet } from "@/components/ui/sheet";
-const Link = React.lazy(() =>
-  import("next-view-transitions").then((module) => ({ default: module.Link }))
-);
 import {
   CollapsibleTrigger,
   CollapsibleContent,
@@ -20,7 +18,6 @@ import {
   NavigationMenu,
 } from "@/components/ui/navigation-menu";
 
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Home,
   Info,
@@ -98,11 +95,9 @@ const desktopPanelLinkClass =
 
 export function NavComponent() {
   return (
-    <React.Suspense fallback={<Skeleton className="h-[20px] w-[100px] rounded-full" />}>
-      <header className="sticky top-0 z-50 flex h-20 w-full items-center justify-between border-b border-brand-gold/20 bg-[rgba(20,20,20,0.86)] px-4 backdrop-blur-xl md:h-28 md:px-6">
+    <header className="sticky top-0 z-50 flex h-20 w-full items-center justify-between border-b border-brand-gold/20 bg-[rgba(20,20,20,0.86)] px-4 backdrop-blur-xl md:h-28 md:px-6">
         <Link
           href="/"
-          passHref
           className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 md:hidden"
           aria-label="The Serving Church home"
         >
@@ -113,7 +108,7 @@ export function NavComponent() {
         </Link>
 
         <div className="flex min-w-0 shrink-0 items-center gap-2 md:gap-3">
-          <Link href="/" passHref className="hidden shrink-0 md:block" aria-label="The Serving Church home">
+          <Link href="/" className="hidden shrink-0 md:block" aria-label="The Serving Church home">
             <div className="flex items-center text-lg font-semibold md:text-base">
               <SiteLogo className="relative" imgClassName="h-20" />
               <span className="sr-only">The Serving Church</span>
@@ -326,6 +321,5 @@ export function NavComponent() {
           </Button>
         </div>
       </header>
-    </React.Suspense>
   );
 }
